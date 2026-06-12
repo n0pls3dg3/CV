@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Trương Bảo Khang | Portfolio Dashboard</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&family=Plus+Jakarta+Sans:wght@500;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg: #030712;
+            --card-bg: rgba(17, 24, 39, 0.7);
+            --border: rgba(255, 255, 255, 0.08);
+            --glow-cyan: #06b6d4;
+            --glow-purple: #a855f7;
+            --glow-emerald: #10b981;
+            --text-main: #f3f4f6;
+            --text-sub: #9ca3af;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background-color: var(--bg);
+            background-image: 
+                linear-gradient(rgba(255, 255, 255, 0.015) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(255, 255, 255, 0.015) 1px, transparent 1px);
+            background-size: 40px 40px;
+            color: var(--text-main);
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            min-height: 100vh;
+            padding: 60px 20px;
+            overflow-x: hidden;
+            display: flex;
+            justify-content: center;
+        }
+
+        /* Spotlight nền chạy theo chuột */
+        .spotlight {
+            position: fixed;
+            top: 0; left: 0;
+            width: 400px; height: 400px;
+            background: radial-gradient(circle, rgba(99, 102, 241, 0.15) 0%, transparent 70%);
+            border-radius: 50%;
+            pointer-events: none;
+            transform: translate(-50%, -50%);
+            z-index: 0;
+            transition: width 0.2s, height 0.2s;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1000px;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* --- HEADER CYBERPUNK --- */
+        header {
+            position: relative;
+            padding: 40px;
+            background: var(--card-bg);
+            border: 1px solid var(--border);
+            border-radius: 24px;
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            margin-bottom: 30px;
+            overflow: hidden;
+        }
+
+        header::after {
+            content: '';
+            position: absolute;
+            top: 0; right: 0; width: 150px; height: 150px;
+            background: radial-gradient(circle, rgba(6, 182, 212, 0.2) 0%, transparent 70%);
+        }
+
+        .code-tag {
+            font-family: 'JetBrains Mono', monospace;
+            color: var(--glow-cyan);
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 12px;
+            display: block;
+        }
+
+        header h1 {
+            font-size: 3.2rem;
+            font-weight: 800;
+            letter-spacing: -1.5px;
+            line-height: 1.1;
+            background: linear-gradient(135deg, #ffffff 30%, #a855f7 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        header p {
+            margin-top: 15px;
+            font-size: 1.1rem;
+            color: var(--text-sub);
+            font-weight: 500;
+        }
+
+        /* --- GRID HIGHLIGHTS --- */
+        .grid-dashboard {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+            margin-bottom: 40px;
+        }
+
+        /* Card lớn chiếm 2 cột */
+        .card-large {
+            grid-column: span 2;
+        }
+
+        .premium-card {
+            background: var(--card-bg);
+            border: 1px solid var(--border);
+            border-radius: 20px;
+            padding: 30px;
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            position: relative;
+            overflow: hidden;
+            transition: border-color 0.3s, transform 0.3s;
+        }
+
+        .premium-card:hover {
+            border-color: rgba(255, 255, 255, 0.2);
+            transform: translateY(-2px);
+        }
+
+        .card-label {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.75rem;
+            color: var(--text-sub);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 15px;
+            display: block;
+        }
+
+        .big-stats {
+            font-size: 2.4rem;
+            font-weight: 800;
+            letter-spacing: -1px;
+            color: #fff;
+            line-height: 1.2;
+        }
+
+        .text-gradient-cyan {
+            background: linear-gradient(to right, #06b6d4, #3b82f6);
+            -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+        }
+
+        .text-gradient-emerald {
+            background: linear-gradient(to right, #10b981, #059669);
+            -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+        }
+
+        .premium-card p.desc {
+            margin-top: 8px;
+            font-size: 0.95rem;
+            color: var(--text-sub);
+        }
+
+        /* --- TIMELINE LIST --- */
+        .section-title {
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 20px;
+            letter-spacing: -0.5px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .section-title span {
+            font-family: 'JetBrains Mono', monospace;
+            color: var(--glow-purple);
+            font-size: 1rem;
+        }
+
+        .timeline-container {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .timeline-row {
+            display: grid;
+            grid-template-columns: 120px 1fr;
+            align-items: center;
+            padding: 25px;
+            background: var(--card-bg);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            transition: all 0.2s ease;
+        }
+
+        .timeline-row:hover {
+            background: rgba(255, 255, 255, 0.02);
+            border-color: rgba(168, 85, 247, 0.4);
+            padding-left: 30px; /* Hiệu ứng đẩy nhẹ tinh tế */
+        }
+
+        .time-tag {
+            font-family: 'JetBrains Mono', monospace;
+            font-weight: 700;
+            font-size: 0.95rem;
+            color: var(--text-sub);
+        }
+
+        .timeline-row:hover .time-tag {
+            color: var(--glow-purple);
+        }
+
+        .info-block h4 {
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: #fff;
+            margin-bottom: 4px;
+        }
+
+        .info-block p {
+            color: var(--text-sub);
+            font-size: 0.95rem;
+            line-height: 1.5;
+        }
+
+        /* --- RESPONSIVE --- */
+        @media (max-width: 850px) {
+            .grid-dashboard {
+                grid-template-columns: 1fr;
+            }
+            .card-large {
+                grid-column: span 1;
+            }
+            .timeline-row {
+                grid-template-columns: 1fr;
+                gap: 10px;
+            }
+            header h1 {
+                font-size: 2.4rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="spotlight" id="spotlight"></div>
+
+    <div class="container">
+        
+        <header>
+            <span class="code-tag">&lt; Core_Profile /&gt;</span>
+            <h1>TRƯƠNG BẢO KHANG</h1>
+            <p>Cựu học sinh chuyên Tin — Trường Phổ thông Năng khiếu (VNU-HCM)</p>
+        </header>
+
+        <div class="grid-dashboard">
+            
+            <div class="premium-card card-large">
+                <span class="card-label">University Status</span>
+                <div class="big-stats text-gradient-cyan">Chắc Suất Tuyển Thẳng</div>
+                <p class="desc">Ngành Khoa học dữ liệu — Trường Đại học Khoa học Tự nhiên (HCMUS)</p>
+            </div>
+
+            <div class="premium-card">
+                <span class="card-label">Mathematics Profile</span>
+                <div class="big-stats" style="color: var(--glow-emerald);">10.0 GPA</div>
+                <p class="desc">Điểm trung bình môn Toán lớp 11 hệ chuyên tuyệt đối.</p>
+            </div>
+
+            <div class="premium-card">
+                <span class="card-label">Kỳ thi Tuyển sinh 10</span>
+                <div class="big-stats">Đỗ 100%</div>
+                <p class="desc">Trúng tuyển toàn bộ các trường Chuyên & Thường trên địa bàn TPHCM.</p>
+            </div>
+
+            <div class="premium-card card-large">
+                <span class="card-label">Academic Mentorship</span>
+                <div class="big-stats">0 ➜ 250+ Toán VACT</div>
+                <p class="desc">Đào tạo thực tế, hỗ trợ thành công 2 học viên mất gốc đạt cột mốc điểm số cao.</p>
+            </div>
+
+        </div>
+
+        <h3 class="section-title"><span>01 //</span> Chiến tích & Giải thưởng</h3>
+        
+        <div class="timeline-container">
+            
+            <div class="timeline-row">
+                <div class="time-tag">2025</div>
+                <div class="info-block">
+                    <h4>Giải Nhì — Olympic Trí tuệ nhân tạo cấp Quốc gia (VOAI)</h4>
+                    <p>Phát triển giải pháp, tối ưu các kỹ thuật xử lý và kiến trúc mô hình học máy core AI.</p>
+                </div>
+            </div>
+
+            <div class="timeline-row">
+                <div class="time-tag">2024</div>
+                <div class="info-block">
+                    <h4>Giải Nhất — Cuộc thi Lắp ráp & Lập trình Robot Toàn quốc (MYOR)</h4>
+                    <p>Xây dựng thuật toán tối ưu hóa điều khiển chuyển động và tương tác phần cứng thông minh.</p>
+                </div>
+            </div>
+
+            <div class="timeline-row">
+                <div class="time-tag">Lớp 12</div>
+                <div class="info-block">
+                    <h4>Giải Ba — Học sinh giỏi Thành phố môn Tin học</h4>
+                    <p>Lập trình thi đấu (Competitive Programming), giải quyết bài toán cấu trúc dữ liệu thuật toán nâng cao.</p>
+                </div>
+            </div>
+
+            <div class="timeline-row">
+                <div class="time-tag">Lớp 9</div>
+                <div class="info-block">
+                    <h4>Giải Nhì — Học sinh giỏi Thành phố môn Tin học</h4>
+                    <p>Ghi nhận năng lực tư duy logic thuật toán xuất sắc từ khối THCS.</p>
+                </div>
+            </div>
+
+        </div>
+
+    </div>
+
+    <script>
+        // JS tạo hiệu ứng Spotlight chạy mượt theo chuột
+        const spotlight = document.getElementById('spotlight');
+        window.addEventListener('mousemove', (e) => {
+            // Chạy hiệu ứng mượt mà sử dụng requestAnimationFrame gián tiếp
+            spotlight.style.left = e.clientX + 'px';
+            spotlight.style.top = e.clientY + 'px';
+        });
+    </script>
+</body>
+</html>
